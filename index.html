@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Card</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+}
+
+.card{
+    width:320px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    transition:.35s;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+}
+
+button{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#4f46e5;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Hello 👋</h1>
+    <p id="text" style="margin-top:15px;">Click the button.</p>
+    <button onclick="changeText()">Click Me</button>
+</div>
+
+<script>
+const messages=[
+"Welcome!",
+"Have a great day!",
+"You're awesome 😎",
+"Keep Building 🚀",
+"JavaScript Works!"
+];
+
+function changeText(){
+    const random=Math.floor(Math.random()*messages.length);
+    document.getElementById("text").textContent=messages[random];
+}
+</script>
+
+</body>
+</html>
